@@ -1,0 +1,15 @@
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "bun run start"
+healthcheckPath = "/"
+healthcheckTimeout = 60
+restartPolicyType = "always"
+
+[[services]]
+name = "escrow-indexer"
+internalPort = 3000
+
+[environment]
+DB_PATH = "/app/data/escrow.db"
